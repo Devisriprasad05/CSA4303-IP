@@ -1,0 +1,1300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Library Management System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #12345a;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background: #1e4976;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1746a2;
+}
+
+nav button {
+    background: #ffffff;
+    color: #12345a;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 25px auto;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #00000012;
+}
+
+h2 {
+    color: #12345a;
+    margin-bottom: 15px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 8px 0 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 11px;
+    text-align: left;
+}
+
+th {
+    background: #12345a;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.hidden {
+    display: none;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.stat {
+    background: #e0edff;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.stat h3 {
+    font-size: 25px;
+    color: #1746a2;
+    margin-top: 10px;
+}
+
+.small-btn {
+    padding: 6px 9px;
+    margin: 2px;
+    font-size: 12px;
+}
+
+.danger {
+    background: #dc2626;
+}
+
+.success {
+    background: #15803d;
+}
+
+footer {
+    background: #12345a;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    .container {
+        width: 95%;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 6px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 College Library Management System</h1>
+    <p>Manage Books, Students and Study Materials</p>
+</header>
+
+<nav id="navigation">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('studentLogin')">Student Login</button>
+    <button onclick="showPage('register')">Register</button>
+    <button onclick="showPage('adminLogin')">Admin Login</button>
+    <button onclick="showPage('contact')">Contact</button>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+
+<section id="home" class="page">
+    <div class="card">
+        <h2>Welcome to Our College Library</h2>
+        <p>
+        This Library Management System helps students search
+        books, borrow books, check fines and download study
+        materials. Librarians can manage books, students,
+        issue records and returned books.
+        </p>
+        <br>
+        <button onclick="showPage('studentLogin')">
+            Student Login
+        </button>
+        <button onclick="showPage('adminLogin')">
+            Admin Login
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>Library Services</h2>
+        <ul>
+            <li>Online Book Searching</li><br>
+            <li>Book Issue and Return</li><br>
+            <li>Fine Calculation</li><br>
+            <li>Semester-wise Study Materials</li><br>
+            <li>Student Account Management</li>
+        </ul>
+    </div>
+</section>
+
+<!-- STUDENT REGISTRATION -->
+
+<section id="register" class="page hidden">
+    <div class="card">
+        <h2>Student Registration</h2>
+
+        <input id="regName" placeholder="Enter Full Name">
+        <input id="regEmail" type="email" placeholder="Enter Email">
+        <input id="regPassword" type="password" placeholder="Create Password">
+        <input id="regRoll" placeholder="Register Number">
+        <input id="regDepartment" placeholder="Department">
+
+        <button onclick="registerStudent()">Register</button>
+    </div>
+</section>
+
+<!-- STUDENT LOGIN -->
+
+<section id="studentLogin" class="page hidden">
+    <div class="card">
+        <h2>Student Login</h2>
+
+        <input id="studentEmail" type="email" placeholder="Email">
+        <input id="studentPassword" type="password" placeholder="Password">
+
+        <button onclick="studentLogin()">Login</button>
+    </div>
+</section>
+
+<!-- ADMIN LOGIN -->
+
+<section id="adminLogin" class="page hidden">
+    <div class="card">
+        <h2>Librarian Admin Login</h2>
+
+        <input id="adminUser" placeholder="Admin Username">
+        <input id="adminPassword" type="password" placeholder="Password">
+
+        <button onclick="adminLogin()">Login</button>
+
+        <p style="margin-top:15px">
+            Demo Username: admin<br>
+            Demo Password: admin123
+        </p>
+    </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+
+<section id="adminDashboard" class="page hidden">
+
+    <div class="card">
+        <h2>Admin Dashboard</h2>
+        <div class="dashboard">
+
+            <div class="stat">
+                Total Books
+                <h3 id="totalBooks">0</h3>
+            </div>
+
+            <div class="stat">
+                Registered Students
+                <h3 id="totalStudents">0</h3>
+            </div>
+
+            <div class="stat">
+                Issued Books
+                <h3 id="totalIssued">0</h3>
+            </div>
+
+            <div class="stat">
+                Available Books
+                <h3 id="availableBooks">0</h3>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Add / Update Book</h2>
+
+        <input type="hidden" id="editBookId">
+
+        <input id="bookTitle" placeholder="Book Title">
+        <input id="bookAuthor" placeholder="Author Name">
+        <input id="bookCategory" placeholder="Book Category">
+        <input id="bookQuantity" type="number" min="1"
+        placeholder="Total Quantity">
+
+        <button onclick="saveBook()">Save Book</button>
+        <button class="danger" onclick="clearBookForm()">Clear</button>
+    </div>
+
+    <div class="card">
+        <h2>Manage Books</h2>
+
+        <input id="adminSearch" placeholder="Search Books..."
+        oninput="displayAdminBooks()">
+
+        <div id="adminBookList"></div>
+    </div>
+
+    <div class="card">
+        <h2>Issue Book</h2>
+
+        <input id="issueEmail" type="email"
+        placeholder="Student Email">
+
+        <select id="issueBook"></select>
+
+        <button onclick="issueBook()">Issue Book</button>
+    </div>
+
+    <div class="card">
+        <h2>Book Issue and Return Records</h2>
+        <div id="adminIssueList"></div>
+    </div>
+
+    <div class="card">
+        <h2>Manage Study Materials</h2>
+
+        <input id="materialTitle" placeholder="Material Title">
+
+        <select id="materialYear">
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+        </select>
+
+        <select id="materialSemester">
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option>
+        </select>
+
+        <label>Upload Study Material</label>
+        <input type="file" id="materialFile">
+
+        <button onclick="addMaterial()">Upload Material</button>
+
+        <div id="adminMaterialList"></div>
+    </div>
+
+    <div class="card">
+        <h2>Registered Students</h2>
+        <div id="studentList"></div>
+    </div>
+
+</section>
+
+<!-- STUDENT DASHBOARD -->
+
+<section id="studentDashboard" class="page hidden">
+
+    <div class="card">
+        <h2>Student Dashboard</h2>
+        <p id="welcomeStudent"></p>
+    </div>
+
+    <div class="card">
+        <h2>Search Books</h2>
+
+        <input id="studentSearch"
+        placeholder="Search by book title or author"
+        oninput="displayStudentBooks()">
+
+        <div id="studentBookList"></div>
+    </div>
+
+    <div class="card">
+        <h2>My Borrow History</h2>
+        <div id="myHistory"></div>
+    </div>
+
+    <div class="card">
+        <h2>Check My Fine</h2>
+        <h3 id="myFine">Total Fine: ₹0</h3>
+    </div>
+
+    <div class="card">
+        <h2>Search Study Materials</h2>
+
+        <select id="searchYear" onchange="displayMaterials()">
+            <option value="all">All Years</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+        </select>
+
+        <select id="searchSemester" onchange="displayMaterials()">
+            <option value="all">All Semesters</option>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option>
+        </select>
+
+        <div id="studentMaterialList"></div>
+    </div>
+
+    <div class="card">
+        <h2>My Profile</h2>
+        <div id="myProfile"></div>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="page hidden">
+    <div class="card">
+        <h2>Contact Library</h2>
+
+        <input id="contactName" placeholder="Your Name">
+        <input id="contactEmail" placeholder="Your Email">
+        <textarea id="contactMessage"
+        placeholder="Enter Your Message"></textarea>
+
+        <button onclick="sendMessage()">Send Message</button>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <p>College Library Management System</p>
+    <p>Designed using HTML, CSS and JavaScript</p>
+</footer>
+
+<script>
+
+// DATABASE USING LOCAL STORAGE
+
+let books = JSON.parse(localStorage.getItem("books")) || [
+    {
+        id: 1,
+        title: "Python Programming",
+        author: "John Smith",
+        category: "Programming",
+        quantity: 5
+    },
+    {
+        id: 2,
+        title: "Data Structures",
+        author: "Mark Allen",
+        category: "Computer Science",
+        quantity: 4
+    },
+    {
+        id: 3,
+        title: "Database Management",
+        author: "Raghu Ramakrishnan",
+        category: "Database",
+        quantity: 3
+    }
+];
+
+let students = JSON.parse(localStorage.getItem("students")) || [];
+let issues = JSON.parse(localStorage.getItem("issues")) || [];
+let materials = JSON.parse(localStorage.getItem("materials")) || [];
+
+let currentStudent = null;
+let adminLoggedIn = false;
+
+function saveData() {
+    localStorage.setItem("books", JSON.stringify(books));
+    localStorage.setItem("students", JSON.stringify(students));
+    localStorage.setItem("issues", JSON.stringify(issues));
+    localStorage.setItem("materials", JSON.stringify(materials));
+}
+
+function showPage(pageId) {
+
+    if (["adminDashboard", "studentDashboard"].includes(pageId)) {
+        if (pageId === "adminDashboard" && !adminLoggedIn) {
+            alert("Please login as admin.");
+            pageId = "adminLogin";
+        }
+
+        if (pageId === "studentDashboard" && !currentStudent) {
+            alert("Please login as student.");
+            pageId = "studentLogin";
+        }
+    }
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.add("hidden");
+    });
+
+    document.getElementById(pageId).classList.remove("hidden");
+}
+
+// STUDENT REGISTRATION
+
+function registerStudent() {
+
+    let name = document.getElementById("regName").value.trim();
+    let email = document.getElementById("regEmail").value.trim().toLowerCase();
+    let password = document.getElementById("regPassword").value;
+    let roll = document.getElementById("regRoll").value.trim();
+    let department = document.getElementById("regDepartment").value.trim();
+
+    if (!name || !email || !password || !roll || !department) {
+        alert("Please fill all fields.");
+        return;
+    }
+
+    if (students.some(s => s.email === email || s.roll === roll)) {
+        alert("Email or register number already exists.");
+        return;
+    }
+
+    students.push({
+        id: Date.now(),
+        name,
+        email,
+        password,
+        roll,
+        department
+    });
+
+    saveData();
+
+    alert("Registration Successful!");
+
+    document.getElementById("regName").value = "";
+    document.getElementById("regEmail").value = "";
+    document.getElementById("regPassword").value = "";
+    document.getElementById("regRoll").value = "";
+    document.getElementById("regDepartment").value = "";
+
+    showPage("studentLogin");
+}
+
+// STUDENT LOGIN
+
+function studentLogin() {
+
+    let email = document.getElementById("studentEmail").value.trim().toLowerCase();
+    let password = document.getElementById("studentPassword").value;
+
+    let student = students.find(s =>
+        s.email === email && s.password === password
+    );
+
+    if (!student) {
+        alert("Invalid student email or password.");
+        return;
+    }
+
+    currentStudent = student;
+
+    loadStudentDashboard();
+    showPage("studentDashboard");
+}
+
+// ADMIN LOGIN
+
+function adminLogin() {
+
+    let username = document.getElementById("adminUser").value;
+    let password = document.getElementById("adminPassword").value;
+
+    if (username === "admin" && password === "admin123") {
+
+        adminLoggedIn = true;
+
+        loadAdminDashboard();
+        showPage("adminDashboard");
+
+        alert("Admin Login Successful!");
+
+    } else {
+        alert("Invalid Admin Login!");
+    }
+}
+
+// ADMIN DASHBOARD
+
+function loadAdminDashboard() {
+
+    document.getElementById("totalBooks").innerText =
+        books.reduce((sum, b) => sum + Number(b.quantity), 0);
+
+    document.getElementById("totalStudents").innerText = students.length;
+
+    document.getElementById("totalIssued").innerText =
+        issues.filter(i => !i.returned).length;
+
+    document.getElementById("availableBooks").innerText =
+        books.reduce((sum, b) => sum + availableCount(b), 0);
+
+    displayAdminBooks();
+    displayAdminIssues();
+    displayAdminMaterials();
+    displayStudents();
+    updateIssueOptions();
+}
+
+// BOOK MANAGEMENT
+
+function availableCount(book) {
+
+    let issued = issues.filter(i =>
+        i.bookId === book.id && !i.returned
+    ).length;
+
+    return Math.max(0, Number(book.quantity) - issued);
+}
+
+function saveBook() {
+
+    let id = document.getElementById("editBookId").value;
+    let title = document.getElementById("bookTitle").value.trim();
+    let author = document.getElementById("bookAuthor").value.trim();
+    let category = document.getElementById("bookCategory").value.trim();
+    let quantity = Number(document.getElementById("bookQuantity").value);
+
+    if (!title || !author || !category ||
+        !Number.isInteger(quantity) || quantity < 1) {
+        alert("Enter valid book details and quantity.");
+        return;
+    }
+
+    if (id) {
+
+        let book = books.find(b => b.id === Number(id));
+
+        if (!book) return;
+
+        let alreadyIssued = issues.filter(i =>
+            i.bookId === book.id && !i.returned
+        ).length;
+
+        if (quantity < alreadyIssued) {
+            alert("Quantity cannot be less than issued copies.");
+            return;
+        }
+
+        book.title = title;
+        book.author = author;
+        book.category = category;
+        book.quantity = quantity;
+
+        alert("Book Updated Successfully!");
+
+    } else {
+
+        books.push({
+            id: Date.now(),
+            title,
+            author,
+            category,
+            quantity
+        });
+
+        alert("Book Added Successfully!");
+    }
+
+    clearBookForm();
+    saveData();
+    loadAdminDashboard();
+}
+
+function clearBookForm() {
+
+    ["editBookId", "bookTitle", "bookAuthor",
+     "bookCategory", "bookQuantity"].forEach(id => {
+        document.getElementById(id).value = "";
+    });
+}
+
+function editBook(id) {
+
+    let b = books.find(x => x.id === id);
+
+    if (!b) return;
+
+    document.getElementById("editBookId").value = b.id;
+    document.getElementById("bookTitle").value = b.title;
+    document.getElementById("bookAuthor").value = b.author;
+    document.getElementById("bookCategory").value = b.category;
+    document.getElementById("bookQuantity").value = b.quantity;
+
+    window.scrollTo(0, 0);
+}
+
+function deleteBook(id) {
+
+    let issued = issues.some(i => i.bookId === id && !i.returned);
+
+    if (issued) {
+        alert("Return all issued copies before deleting this book.");
+        return;
+    }
+
+    if (confirm("Are you sure you want to delete this book?")) {
+
+        books = books.filter(b => b.id !== id);
+
+        saveData();
+        loadAdminDashboard();
+    }
+}
+
+function displayAdminBooks() {
+
+    let search = document.getElementById("adminSearch").value.toLowerCase();
+
+    let filtered = books.filter(b =>
+        b.title.toLowerCase().includes(search) ||
+        b.author.toLowerCase().includes(search)
+    );
+
+    let html = `<table>
+    <tr>
+    <th>Book</th>
+    <th>Author</th>
+    <th>Category</th>
+    <th>Total</th>
+    <th>Available</th>
+    <th>Actions</th>
+    </tr>`;
+
+    filtered.forEach(b => {
+
+        html += `<tr>
+        <td>${escapeHTML(b.title)}</td>
+        <td>${escapeHTML(b.author)}</td>
+        <td>${escapeHTML(b.category)}</td>
+        <td>${b.quantity}</td>
+        <td>${availableCount(b)}</td>
+        <td>
+        <button class="small-btn" onclick="editBook(${b.id})">Edit</button>
+        <button class="small-btn danger" onclick="deleteBook(${b.id})">Delete</button>
+        </td>
+        </tr>`;
+    });
+
+    html += "</table>";
+
+    document.getElementById("adminBookList").innerHTML = html;
+}
+
+function updateIssueOptions() {
+
+    let select = document.getElementById("issueBook");
+
+    select.innerHTML = "";
+
+    books.forEach(b => {
+
+        let option = document.createElement("option");
+
+        option.value = b.id;
+        option.textContent = b.title +
+            " (Available: " + availableCount(b) + ")";
+
+        option.disabled = availableCount(b) === 0;
+
+        select.appendChild(option);
+    });
+}
+
+// ISSUE BOOK
+
+function issueBook() {
+
+    let email = document.getElementById("issueEmail").value.trim().toLowerCase();
+    let bookId = Number(document.getElementById("issueBook").value);
+
+    let student = students.find(s => s.email === email);
+    let book = books.find(b => b.id === bookId);
+
+    if (!student) {
+        alert("Student not registered.");
+        return;
+    }
+
+    if (!book || availableCount(book) < 1) {
+        alert("Book is not available.");
+        return;
+    }
+
+    let alreadyBorrowed = issues.some(i =>
+        i.studentEmail === email &&
+        i.bookId === bookId &&
+        !i.returned
+    );
+
+    if (alreadyBorrowed) {
+        alert("This student has already borrowed this book.");
+        return;
+    }
+
+    let issueDate = new Date();
+    let dueDate = new Date(issueDate);
+
+    dueDate.setDate(dueDate.getDate() + 14);
+
+    issues.push({
+        id: Date.now(),
+        studentEmail: email,
+        bookId,
+        issueDate: issueDate.toISOString(),
+        dueDate: dueDate.toISOString(),
+        returnDate: null,
+        returned: false,
+        fine: 0
+    });
+
+    saveData();
+
+    alert("Book Issued Successfully!");
+
+    document.getElementById("issueEmail").value = "";
+
+    loadAdminDashboard();
+}
+
+// FINE CALCULATION
+
+function calculateFine(issue) {
+
+    let endDate = issue.returned
+        ? new Date(issue.returnDate)
+        : new Date();
+
+    let dueDate = new Date(issue.dueDate);
+
+    let overdue = Math.max(
+        0,
+        Math.ceil((endDate - dueDate) / (1000 * 60 * 60 * 24))
+    );
+
+    return overdue * 5;
+}
+
+// RETURN BOOK
+
+function returnBook(id) {
+
+    let issue = issues.find(i => i.id === id);
+
+    if (!issue || issue.returned) return;
+
+    let fine = calculateFine(issue);
+
+    issue.returned = true;
+    issue.returnDate = new Date().toISOString();
+    issue.fine = fine;
+
+    saveData();
+
+    alert("Book Returned Successfully!\nFine: ₹" + fine);
+
+    loadAdminDashboard();
+}
+
+function displayAdminIssues() {
+
+    let html = `<table>
+    <tr>
+    <th>Student</th>
+    <th>Book</th>
+    <th>Issue Date</th>
+    <th>Due Date</th>
+    <th>Status</th>
+    <th>Fine</th>
+    <th>Action</th>
+    </tr>`;
+
+    issues.forEach(i => {
+
+        let student = students.find(s => s.email === i.studentEmail);
+        let book = books.find(b => b.id === i.bookId);
+
+        let fine = calculateFine(i);
+
+        html += `<tr>
+        <td>${escapeHTML(student ? student.name : i.studentEmail)}</td>
+        <td>${escapeHTML(book ? book.title : "Deleted Book")}</td>
+        <td>${formatDate(i.issueDate)}</td>
+        <td>${formatDate(i.dueDate)}</td>
+        <td>${i.returned ? "Returned" : "Issued"}</td>
+        <td>₹${fine}</td>
+        <td>
+        ${i.returned ? "-" :
+        `<button class="small-btn success"
+        onclick="returnBook(${i.id})">Return</button>`}
+        </td>
+        </tr>`;
+    });
+
+    html += "</table>";
+
+    document.getElementById("adminIssueList").innerHTML = html;
+}
+
+// STUDENT BOOK SEARCH
+
+function displayStudentBooks() {
+
+    let search = document.getElementById("studentSearch").value.toLowerCase();
+
+    let filtered = books.filter(b =>
+        b.title.toLowerCase().includes(search) ||
+        b.author.toLowerCase().includes(search) ||
+        b.category.toLowerCase().includes(search)
+    );
+
+    let html = `<table>
+    <tr>
+    <th>Book</th>
+    <th>Author</th>
+    <th>Category</th>
+    <th>Availability</th>
+    </tr>`;
+
+    filtered.forEach(b => {
+
+        html += `<tr>
+        <td>${escapeHTML(b.title)}</td>
+        <td>${escapeHTML(b.author)}</td>
+        <td>${escapeHTML(b.category)}</td>
+        <td>${availableCount(b) > 0 ? "Available" : "Not Available"}</td>
+        </tr>`;
+    });
+
+    html += "</table>";
+
+    document.getElementById("studentBookList").innerHTML = html;
+}
+
+// STUDENT DASHBOARD
+
+function loadStudentDashboard() {
+
+    document.getElementById("welcomeStudent").innerText =
+        "Welcome, " + currentStudent.name;
+
+    displayStudentBooks();
+    displayHistory();
+    displayFine();
+    displayMaterials();
+    displayProfile();
+}
+
+function displayHistory() {
+
+    let myIssues = issues.filter(i =>
+        i.studentEmail === currentStudent.email
+    );
+
+    let html = `<table>
+    <tr>
+    <th>Book</th>
+    <th>Issue Date</th>
+    <th>Expected Date</th>
+    <th>Return Status</th>
+    <th>Fine</th>
+    </tr>`;
+
+    myIssues.forEach(i => {
+
+        let book = books.find(b => b.id === i.bookId);
+
+        html += `<tr>
+        <td>${escapeHTML(book ? book.title : "Deleted Book")}</td>
+        <td>${formatDate(i.issueDate)}</td>
+        <td>${formatDate(i.dueDate)}</td>
+        <td>${i.returned ? "Returned" : "Issued"}</td>
+        <td>₹${calculateFine(i)}</td>
+        </tr>`;
+    });
+
+    html += "</table>";
+
+    document.getElementById("myHistory").innerHTML = html;
+}
+
+function displayFine() {
+
+    let fine = issues
+        .filter(i => i.studentEmail === currentStudent.email)
+        .reduce((sum, i) => sum + calculateFine(i), 0);
+
+    document.getElementById("myFine").innerText =
+        "Total Fine: ₹" + fine;
+}
+
+// MATERIAL MANAGEMENT
+
+function addMaterial() {
+
+    let title = document.getElementById("materialTitle").value.trim();
+    let year = document.getElementById("materialYear").value;
+    let semester = document.getElementById("materialSemester").value;
+    let file = document.getElementById("materialFile").files[0];
+
+    if (!title || !file) {
+        alert("Enter material title and select a file.");
+        return;
+    }
+
+    let reader = new FileReader();
+
+    reader.onload = function() {
+
+        materials.push({
+            id: Date.now(),
+            title,
+            year,
+            semester,
+            fileName: file.name,
+            fileData: reader.result
+        });
+
+        saveData();
+
+        alert("Material Uploaded Successfully!");
+
+        document.getElementById("materialTitle").value = "";
+        document.getElementById("materialFile").value = "";
+
+        loadAdminDashboard();
+    };
+
+    reader.readAsDataURL(file);
+}
+
+function displayAdminMaterials() {
+
+    let html = "<table><tr><th>Title</th><th>Year</th><th>Semester</th><th>Action</th></tr>";
+
+    materials.forEach(m => {
+
+        html += `<tr>
+        <td>${escapeHTML(m.title)}</td>
+        <td>${m.year}</td>
+        <td>${m.semester}</td>
+        <td>
+        <button class="small-btn danger"
+        onclick="deleteMaterial(${m.id})">Delete</button>
+        </td>
+        </tr>`;
+    });
+
+    html += "</table>";
+
+    document.getElementById("adminMaterialList").innerHTML = html;
+}
+
+function deleteMaterial(id) {
+
+    if (confirm("Delete this material?")) {
+
+        materials = materials.filter(m => m.id !== id);
+
+        saveData();
+        displayAdminMaterials();
+    }
+}
+
+// STUDENT MATERIAL SEARCH
+
+function displayMaterials() {
+
+    let year = document.getElementById("searchYear").value;
+    let semester = document.getElementById("searchSemester").value;
+
+    let filtered = materials.filter(m =>
+        (year === "all" || m.year === year) &&
+        (semester === "all" || m.semester === semester)
+    );
+
+    let html = "<table><tr><th>Material</th><th>Year</th><th>Semester</th><th>Download</th></tr>";
+
+    filtered.forEach(m => {
+
+        html += `<tr>
+        <td>${escapeHTML(m.title)}</td>
+        <td>${m.year}</td>
+        <td>${m.semester}</td>
+        <td>
+        <button onclick="downloadMaterial(${m.id})">
+        Download
+        </button>
+        </td>
+        </tr>`;
+    });
+
+    html += "</table>";
+
+    document.getElementById("studentMaterialList").innerHTML = html;
+}
+
+function downloadMaterial(id) {
+
+    let material = materials.find(m => m.id === id);
+
+    if (!material || !material.fileData) {
+        alert("Material not available.");
+        return;
+    }
+
+    let link = document.createElement("a");
+
+    link.href = material.fileData;
+    link.download = material.fileName;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+}
+
+// STUDENT PROFILE
+
+function displayProfile() {
+
+    let s = currentStudent;
+
+    document.getElementById("myProfile").innerHTML = `
+    <p><b>Name:</b> ${escapeHTML(s.name)}</p><br>
+    <p><b>Email:</b> ${escapeHTML(s.email)}</p><br>
+    <p><b>Register Number:</b> ${escapeHTML(s.roll)}</p><br>
+    <p><b>Department:</b> ${escapeHTML(s.department)}</p>
+    `;
+}
+
+// REGISTERED STUDENTS
+
+function displayStudents() {
+
+    let html = `<table>
+    <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Register Number</th>
+    <th>Department</th>
+    </tr>`;
+
+    students.forEach(s => {
+
+        html += `<tr>
+        <td>${escapeHTML(s.name)}</td>
+        <td>${escapeHTML(s.email)}</td>
+        <td>${escapeHTML(s.roll)}</td>
+        <td>${escapeHTML(s.department)}</td>
+        </tr>`;
+    });
+
+    html += "</table>";
+
+    document.getElementById("studentList").innerHTML = html;
+}
+
+// CONTACT FORM
+
+function sendMessage() {
+
+    let name = document.getElementById("contactName").value.trim();
+    let email = document.getElementById("contactEmail").value.trim();
+    let message = document.getElementById("contactMessage").value.trim();
+
+    if (!name || !email || !message) {
+        alert("Please fill all contact details.");
+        return;
+    }
+
+    alert("Thank you! Your message has been received.");
+
+    document.getElementById("contactName").value = "";
+    document.getElementById("contactEmail").value = "";
+    document.getElementById("contactMessage").value = "";
+}
+
+// HELPER FUNCTIONS
+
+function formatDate(date) {
+
+    return new Date(date).toLocaleDateString("en-IN");
+}
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+// LOGOUT
+
+function logout() {
+
+    currentStudent = null;
+    adminLoggedIn = false;
+
+    document.getElementById("navigation").innerHTML = `
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('studentLogin')">Student Login</button>
+    <button onclick="showPage('register')">Register</button>
+    <button onclick="showPage('adminLogin')">Admin Login</button>
+    <button onclick="showPage('contact')">Contact</button>
+    `;
+
+    showPage("home");
+
+    alert("Logged Out Successfully!");
+}
+
+// ADD DASHBOARD LOGOUT BUTTONS
+
+function addLogoutButtons() {
+
+    document.getElementById("navigation").innerHTML = `
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('adminDashboard')">Admin Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    `;
+}
+
+// STUDENT AND ADMIN NAVIGATION
+
+const originalAdminLogin = adminLogin;
+
+adminLogin = function() {
+    originalAdminLogin();
+
+    if (adminLoggedIn) {
+        addLogoutButtons();
+    }
+};
+
+const originalStudentLogin = window.studentLogin;
+
+studentLogin = function() {
+
+    let email = document.getElementById("studentEmail").value.trim().toLowerCase();
+    let password = document.getElementById("studentPassword").value;
+
+    let student = students.find(s =>
+        s.email === email && s.password === password
+    );
+
+    if (!student) {
+        alert("Invalid student email or password.");
+        return;
+    }
+
+    currentStudent = student;
+
+    document.getElementById("navigation").innerHTML = `
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('studentDashboard')">My Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    `;
+
+    loadStudentDashboard();
+    showPage("studentDashboard");
+};
+
+// INITIALIZE
+
+saveData();
+
+showPage("home");
+
+</script>
+
+</body>
+</html>
